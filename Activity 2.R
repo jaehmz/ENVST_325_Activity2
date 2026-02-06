@@ -49,4 +49,30 @@ flood_cat <- floods %>%
   group_by(names) %>%
   summarise (min_date = min(dateF))
 
+# Homework Prompts ----
+# Question 1
+# Plot for Peace River
+peaceH <- streamH %>% 
+  filter(siteID == 2295637)
 
+plot(peaceH$dateF, peaceH$gheight.ft, type="b", pch=19, xlab="Date", ylab="Height (ft)")
+
+# Plot for Fish River
+fishH <- streamH %>%
+  filter(siteID == 2256500)
+
+plot(fishH$dateF, fishH$gheight.ft, type="b", pch=19, xlab="Date", ylab="Height (ft)")
+
+# Plot for Santa Fe River
+santaH <- streamH %>%
+  filter(siteID == 2322500)
+
+plot(santaH$dateF, santaH$gheight.ft, type="b", pch=19, xlab="Date", ylab="Height (ft)")
+
+# Plot for Withlacoocee River
+withlaH <- streamH %>%
+  filter(siteID == 2312000)
+
+plot(withlaH$dateF, withlaH$gheight.ft, type="b", pch=19, xlab="Date", ylab="Height (ft)")
+
+# Question 2
