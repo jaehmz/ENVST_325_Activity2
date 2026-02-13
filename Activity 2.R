@@ -49,6 +49,11 @@ flood_cat <- floods %>%
   group_by(names) %>%
   summarise (min_date = min(dateF))
 
+# Withlacoochee river 2017/9/11 doy 254
+# Fisheating creek 2017/9/11 doy 254
+# Peace river 2017/9/08 doy 251
+# Santa Fe River does not reach 
+
 # Homework Prompts ----
 # Question 1
 # Plot for Peace River
@@ -76,3 +81,18 @@ withlaH <- streamH %>%
 plot(withlaH$dateF, withlaH$gheight.ft, type="b", pch=19, xlab="Date", ylab="Height (ft)")
 
 # Question 2
+# Flood
+flood_cat1 = floods %>%
+  filter(gheight.ft >= flood.ft) %>%
+  group_by(names) %>%
+  summarise(min_date = min(dateF))
+# Moderate
+flood_cat2 = floods %>%
+  filter(gheight.ft >= moderate.ft) %>%
+  group_by(names) %>%
+  summarise(min_date = min(dateF))
+# Major
+flood_cat3 = floods %>%
+  filter(gheight.ft >= major.ft) %>%
+  group_by(names) %>%
+  summarise(min_date = min(dateF))
