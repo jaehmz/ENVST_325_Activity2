@@ -96,3 +96,13 @@ flood_cat3 = floods %>%
   filter(gheight.ft >= major.ft) %>%
   group_by(names) %>%
   summarise(min_date = min(dateF))
+
+# Question 3
+highestsstage = floods %>%
+  group_by(names) %>%
+  summarize(max_diff = max(gheight.ft - major.ft))
+
+# Question 4
+# Answer on word doc
+
+# Question 5
